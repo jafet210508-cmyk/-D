@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Una carta para ti, puelca</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ========== Símbolos SVG reutilizables (mando de PlayStation y rosa) ========== -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="pad" viewBox="0 0 120 80">
+        <g fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 14 H90 C104 14 114 26 117 46 C119 60 114 72 104 72 C94 72 90 62 84 56 H36 C30 62 26 72 16 72 C6 72 1 60 3 46 C6 26 16 14 30 14Z" fill="#bae6fd"/>
+            <!-- cruceta -->
+            <path d="M28 26 V46 M18 36 H38"/>
+            <!-- △ ○ × □ -->
+            <path d="M92 20 l5 8 h-10z"/>
+            <circle cx="102" cy="34" r="4.5"/>
+            <path d="M88 40 l7 7 M95 40 l-7 7"/>
+            <rect x="78" y="30" width="8" height="8" rx="1"/>
+            <!-- palancas -->
+            <circle cx="47" cy="50" r="6"/>
+            <circle cx="73" cy="50" r="6"/>
+        </g>
+        </symbol>
+        <symbol id="rosa" viewBox="0 0 100 100">
+        <g fill="#fb7185" stroke="#f43f5e" stroke-width="1.6" stroke-linejoin="round">
+            <ellipse cx="50" cy="24" rx="20" ry="22"/>
+            <ellipse cx="50" cy="24" rx="20" ry="22" transform="rotate(72 50 50)"/>
+            <ellipse cx="50" cy="24" rx="20" ry="22" transform="rotate(144 50 50)"/>
+            <ellipse cx="50" cy="24" rx="20" ry="22" transform="rotate(216 50 50)"/>
+            <ellipse cx="50" cy="24" rx="20" ry="22" transform="rotate(288 50 50)"/>
+            <circle cx="50" cy="50" r="24" fill="#fecdd3"/>
+            <path d="M50 50 m-4 0 a4 4 0 1 1 8 0 a8 8 0 1 1 -16 0 a13 13 0 1 1 26 0" fill="none"/>
+        </g>
+        </symbol>
+    </defs>
+    </svg>
+
+    <!-- ========== Decoración de fondo (suave, no interfiere) ========== -->
+    <div class="fondo" aria-hidden="true">
+    <svg class="d" viewBox="0 0 120 80" style="left:3%;top:5%;width:150px;--r:-14deg"><use href="#pad"/></svg>
+    <svg class="d" viewBox="0 0 100 100" style="left:34%;top:3%;width:64px;--r:10deg"><use href="#rosa"/></svg>
+    <svg class="d" viewBox="0 0 120 80" style="right:4%;top:9%;width:130px;--r:12deg"><use href="#pad"/></svg>
+    <svg class="d" viewBox="0 0 100 100" style="left:2%;top:40%;width:80px;--r:-8deg"><use href="#rosa"/></svg>
+    <svg class="d" viewBox="0 0 120 80" style="right:2%;top:44%;width:120px;--r:-10deg"><use href="#pad"/></svg>
+    <svg class="d" viewBox="0 0 100 100" style="right:22%;top:30%;width:60px;--r:20deg"><use href="#rosa"/></svg>
+    <svg class="d" viewBox="0 0 120 80" style="left:6%;bottom:6%;width:140px;--r:10deg"><use href="#pad"/></svg>
+    <svg class="d" viewBox="0 0 100 100" style="left:40%;bottom:3%;width:74px;--r:-18deg"><use href="#rosa"/></svg>
+    <svg class="d" viewBox="0 0 100 100" style="right:6%;bottom:8%;width:84px;--r:14deg"><use href="#rosa"/></svg>
+    </div>
+
+    <main class="escenario">
+
+    <!-- ========== CARTA CERRADA (sobre) ========== -->
+    <div class="portada" id="portada">
+        <button class="sobre" id="sobre" type="button" aria-label="Abrir la carta">
+        <span class="cuerpo"></span>
+        <span class="papel"></span>
+        <span class="frente"></span>
+        <span class="solapa"></span>
+        <svg class="sello" viewBox="-14 -14 28 28" aria-hidden="true"><path d="M0 -3 C-8 -12 -20 0 0 14 C20 0 8 -12 0 -3Z" fill="#f43f5e"/></svg>
+        <span class="para">Para mi puelca</span>
+        </button>
+        <p class="toca">Toca el sobre para abrirlo</p>
+    </div>
+
+    <!-- ========== CARTA ABIERTA ========== -->
+    <section class="carta" id="carta" hidden>
+        <div class="imagen" id="imagen" aria-hidden="true"></div>
+
+        <div id="juego">
+        <h1 id="pregunta" aria-live="polite"></h1>
+        <p class="firma" id="firma">di que si pls</p>
+        <!-- Los botones se mueven dentro de esta zona -->
+        <div class="acciones" id="acciones">
+            <button id="si" class="btn si" type="button">Sí</button>
+            <button id="no" class="btn no" type="button">No</button>
+        </div>
+        </div>
+
+        <div id="final" hidden>
+        <h1>sabia que eligirias si :D</h1>
+        <p class="msg">Gracias por quedarte conmigo, puelca me haces muy feliz, muak.</p>
+        <p class="firma">Te amo muchísimo muak.</p>
+        <button id="reiniciar" class="btn suave" type="button">volver al inicio</button>
+        </div>
+    </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

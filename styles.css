@@ -1,0 +1,136 @@
+:root {
+    --cielo-1: #f0f9ff;
+    --cielo-2: #e0f2fe;
+    --cielo-3: #bae6fd;
+    --azul: #0284c7;
+    --azul-claro: #38bdf8;
+    --rosa: #fb7185;
+    --rosa-fuerte: #f43f5e;
+    --papel: #ffffff;
+    --papel-2: #f8fafc;
+    --texto: #1e3a4c;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Quicksand", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+    font-family: var(--sans);
+    color: var(--texto);
+    background: linear-gradient(160deg, var(--cielo-1) 0%, var(--cielo-2) 45%, var(--cielo-3) 100%) fixed;
+    overflow-x: hidden;
+}
+
+/* ===== Fondo ===== */
+.fondo { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.d { position: absolute; height: auto; opacity: .17; transform: rotate(var(--r, 0deg)); }
+
+.escenario {
+    position: relative; z-index: 1;
+    min-height: 100vh; min-height: 100svh;
+    display: grid; place-items: center;
+    padding: 1.25rem;
+}
+
+/* ===== Sobre cerrado ===== */
+.portada { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; transition: opacity .7s, transform .7s; }
+.portada.sale { opacity: 0; transform: scale(.85) translateY(20px); pointer-events: none; }
+
+.sobre {
+    --w: min(80vw, 330px);
+  position: relative; width: var(--w); height: calc(var(--w) * .66);
+    border: 0; background: none; cursor: pointer; padding: 0;
+    filter: drop-shadow(0 14px 22px rgba(2, 132, 199, .25));
+    animation: flotar 3.6s ease-in-out infinite;
+    perspective: 900px;
+}
+.sobre > span { position: absolute; display: block; }
+.cuerpo { inset: 0; background: var(--papel-2); border-radius: 10px; }
+.papel  { left: 7%; right: 7%; top: 8%; bottom: 8%; background: var(--papel); border-radius: 6px; z-index: 1; transition: transform .9s .45s ease; }
+.frente { inset: 0; background: #d3ebfb; border-radius: 10px; z-index: 2; clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); }
+.solapa {
+    left: 0; top: 0; width: 100%; height: 60%; z-index: 3;
+    background: #bfe3f9; border-radius: 10px 10px 0 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top; transition: transform .9s ease, z-index 0s .4s;
+}
+.sello { position: absolute; left: 50%; top: 53%; width: 44px; z-index: 4; transform: translate(-50%, -50%); transition: opacity .4s; filter: drop-shadow(0 2px 3px rgba(244, 63, 94, .4)); }
+.para  { left: 0; right: 0; bottom: 11%; z-index: 4; text-align: center; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.35rem; color: var(--azul); }
+
+.sobre.abierto { animation: none; }
+.sobre.abierto .solapa { transform: rotateX(180deg); z-index: 0; }
+.sobre.abierto .sello { opacity: 0; }
+.sobre.abierto .papel { transform: translateY(-38%); }
+
+.toca { font-size: .95rem; font-weight: 600; color: var(--azul); animation: latir 2.4s ease-in-out infinite; }
+
+@keyframes flotar { 50% { transform: translateY(-8px); } }
+@keyframes latir  { 50% { opacity: .45; } }
+
+/* ===== Carta abierta ===== */
+.carta {
+    width: min(94vw, 460px);
+    padding: 1.5rem 1.25rem 1.75rem;
+    text-align: center;
+    background: linear-gradient(var(--papel), var(--papel-2));
+    border: 1px solid rgba(56, 189, 248, .35);
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(2, 132, 199, .22);
+    animation: abrir .8s ease both;
+}
+.carta[hidden], [hidden] { display: none !important; }
+@keyframes abrir { from { opacity: 0; transform: translateY(24px) scale(.94); } to { opacity: 1; transform: none; } }
+
+.imagen { height: 220px; display: grid; place-items: center; margin-bottom: .5rem; }
+.imagen svg, .imagen img { max-height: 100%; max-width: 100%; animation: aparece .5s ease both; }
+.imagen img { width: auto; height: auto; border-radius: 16px; object-fit: contain; box-shadow: 0 8px 20px rgba(2,132,199,.18); }
+@keyframes aparece { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: none; } }
+
+h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.45rem, 5.4vw, 1.85rem);
+    line-height: 1.25;
+    min-height: 4.4rem;
+    display: grid; place-items: center;
+}
+#final h1 { min-height: 0; margin-bottom: .75rem; color: var(--rosa-fuerte); }
+.msg { line-height: 1.7; margin-bottom: .75rem; }
+.firma { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--azul); margin: .25rem 0 .75rem; }
+
+/* ===== Botones ===== */
+.acciones { position: relative; height: 230px; margin-top: .25rem; }
+.btn {
+    font-family: var(--sans); font-weight: 700; font-size: 1.05rem;
+    border: 0; border-radius: 999px; cursor: pointer; color: #fff;
+    padding: .75rem 1.7rem;
+    transition: transform .3s cubic-bezier(.3, 1.4, .5, 1), left .35s ease, top .35s ease, background .2s;
+}
+.acciones .btn { position: absolute; transform: translate(-50%, -50%) scale(var(--s, 1)); }
+.si { left: 27%; top: 42%; background: linear-gradient(135deg, var(--azul-claro), var(--azul)); box-shadow: 0 6px 16px rgba(2, 132, 199, .35); }
+.no { left: 73%; top: 42%; background: var(--rosa); box-shadow: 0 4px 10px rgba(244, 63, 94, .25); }
+.btn:focus-visible { outline: 3px solid var(--rosa-fuerte); outline-offset: 3px; }
+.suave { background: linear-gradient(135deg, var(--rosa), var(--rosa-fuerte)); margin-top: .5rem; }
+.suave:hover { transform: scale(1.05); }
+
+.carta.sacude { animation: sacude .35s ease; }
+@keyframes sacude { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+/* ===== Corazones de celebración ===== */
+.corazon {
+    position: fixed; bottom: -30px; z-index: 5; pointer-events: none;
+    color: var(--rosa); animation: subir linear forwards;
+}
+@keyframes subir { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+
+@media (max-width: 480px) {
+    .imagen { height: 190px; }
+    .acciones { height: 210px; }
+    .d { opacity: .14; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
